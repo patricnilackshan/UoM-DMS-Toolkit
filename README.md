@@ -1,133 +1,114 @@
 <div align="center">
 
-# 🎓 UoM DMS Toolkit
+# UoM DMS Toolkit
 
-*Data-free downloads, uploads & sharing for UoM students*
+Data-free downloads, uploads, and sharing for University of Moratuwa students — drive torrents, YouTube, M3U8 streams, and direct links straight into your UoM DMS account.
 
-**Torrents · YouTube · M3U8 · Direct Links**
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![Jupyter](https://img.shields.io/badge/Colab-F9AB00?style=flat-square&logo=googlecolab&logoColor=white)
+![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
+![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/patricnilackshan/UoM_DMS_Toolkit/blob/main/UoM_DMS_Toolkit.ipynb)
-&nbsp;
-[![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-Workflow-2088FF?logo=githubactions&logoColor=white)](../../actions/workflows/dms.yml)
-
-<img src="https://visitor-badge.laobi.icu/badge?page_id=patricnilackshan.UoM_DMS_Toolkit" align="right"/>
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/patricnilackshan/UoM-DMS-Toolkit/blob/main/UoM_DMS_Toolkit.ipynb)
 
 </div>
 
----
+## Overview
+
+UoM DMS Toolkit downloads files from almost any source and pushes them directly into a University of Moratuwa DMS (Nextcloud/WebDAV) account — without using your own device's bandwidth or storage. The download and upload run on a remote runner (Google Colab or GitHub Actions), so large files never touch your local connection. It can download direct links, YouTube videos, M3U8 streams, and magnet/torrent links, upload them to DMS over WebDAV, create public share links, list existing shares, and delete them.
 
 ## Features
 
-| | Feature |
-|---|---|
-| 📥 | Download from direct links, YouTube, M3U8 streams, and Magnet/Torrent links |
-| 📤 | Upload files directly to your UoM DMS account via WebDAV |
-| 🔗 | Share uploaded files and get a public DMS link instantly |
-| 📋 | View all shares in your DMS account |
-| 🗑️ | Delete shares by Share ID |
-| 🖴 | Mount DMS as a local drive on Windows & Linux |
+- Download from direct links, YouTube, M3U8 streams, and magnet/torrent links
+- Upload files directly to your UoM DMS account via WebDAV
+- Share uploaded files and get a public DMS link instantly
+- View all shares in your DMS account
+- Delete shares by Share ID
+- Mount DMS as a local drive on Windows and Linux
+- Two execution modes: Google Colab (private, recommended) or GitHub Actions
 
----
+## Tech Stack
 
-## There are 2 Ways to Use This
+| Layer | Technology |
+|-------|------------|
+| Runtime | Google Colab notebook / GitHub Actions workflow |
+| Language | Python 3, shell |
+| Downloaders | yt-dlp, ffmpeg, libtorrent, curl |
+| Storage API | Nextcloud / DMS over WebDAV (`dms.uom.lk`) |
 
-| | Method | YouTube | Your logs | Setup needed |
-|---|---|---|---|---|
-| ⭐ | **Google Colab** *(Recommended)* | ✅ Works | 🔒 Private | None |
-| ⚙️ | **GitHub Actions** | ⚠️ Needs extra steps | 🌐 Public | See below |
+## Getting Started
 
-**If you are not sure which to use — go with Google Colab.**
+### Method 1 — Google Colab (recommended)
 
----
+No setup, nothing to install, and your activity stays private. YouTube downloads work because Colab IPs are not blocked.
 
-## ⭐ Method 1 — Google Colab *(Recommended)*
+1. Open the notebook: [Open In Colab](https://colab.research.google.com/github/patricnilackshan/UoM-DMS-Toolkit/blob/main/UoM_DMS_Toolkit.ipynb)
+2. Run the **Sign in** cell and enter your DMS username and password.
+3. Run the **Download**, **Upload**, and **Share** cells in order. Dependencies install automatically on first run.
 
-No setup. No account needed other than your DMS. YouTube works perfectly. Your activity is private.
+### Method 2 — GitHub Actions
 
-1. Click → [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/patricnilackshan/UoM_DMS_Toolkit/blob/main/UoM_DMS_Toolkit.ipynb)
-2. Run the **Sign in** cell — enter your DMS username & password
-3. Run **Download**, **Upload**, **Share** cells in order
+Runs entirely on GitHub, with two caveats: YouTube needs extra steps, and workflow logs are publicly visible. GitHub cannot make a fork of a public repo private, so **import** this repo as a private copy instead:
 
-That's it. Dependencies install automatically on first run.
+1. Go to [github.com/new/import](https://github.com/new/import) and paste `https://github.com/patricnilackshan/UoM-DMS-Toolkit`.
+2. Set visibility to **Private** and click **Begin import**.
+3. In the new repo, under **Settings → Secrets and variables → Actions**, add `DMS_USERNAME` and `DMS_PASSWORD`.
+4. Go to **Actions → Download and Upload to DMS → Run workflow** and enter the download link.
 
----
-
-## ⚙️ Method 2 — GitHub Actions
-
-Runs entirely on GitHub — no browser tab needed while downloading. But it has two limitations:
-
-- ⚠️ **YouTube downloads require extra steps** (see Notes below)
-- 🌐 **Your workflow logs are publicly visible** — anyone can see what links you downloaded
-
-### How to use it privately
-
-> GitHub does not allow making a fork of a public repository private. Instead, **import** this repo as your own private copy.
-
-1. Go to [github.com/new/import](https://github.com/new/import)
-2. Paste the source URL: `https://github.com/patricnilackshan/UoM-DMS-Toolkit`
-3. Set visibility to **Private** → click **Begin import**
-4. In your new private repo, go to **Settings → Secrets and variables → Actions** and add:
-   - `DMS_USERNAME` — your DMS username
-   - `DMS_PASSWORD` — your DMS password
-5. Go to **Actions** → **Download and Upload to DMS** → **Run workflow**
-6. Enter the download link — credentials load from secrets automatically
+## Usage
 
 ### Supported link types
 
 | Link | Works |
-|---|---|
-| Any HTTP/HTTPS direct link | ✅ |
-| `*.m3u8` stream | ✅ |
-| `magnet:?xt=urn:btih:...` torrent | ✅ |
-| `youtube.com` / `youtu.be` | ⚠️ Needs cookies — see Notes |
-
----
-
-## Notes
+|------|-------|
+| Any HTTP/HTTPS direct link | Yes |
+| `*.m3u8` stream | Yes |
+| `magnet:?xt=urn:btih:...` torrent | Yes |
+| `youtube.com` / `youtu.be` | Yes (needs cookies in GitHub Actions) |
 
 ### YouTube in GitHub Actions
 
-GitHub Actions runs on datacenter servers that YouTube blocks as bots. You will see:
+GitHub Actions runs on datacenter IPs that YouTube blocks ("Sign in to confirm you're not a bot"). Export your YouTube cookies and supply them to the workflow:
 
-```
-Sign in to confirm you're not a bot.
-```
+1. Install the [Get cookies.txt LOCALLY](https://chromewebstore.google.com/detail/get-cookiestxt-locally/cclelndahbckbenkjhflpdbgdldlbecc) browser extension.
+2. On [youtube.com](https://youtube.com) while signed in, export cookies in **Netscape format**.
+3. Paste them into the `youtube_cookies` field when running the workflow, or save them as a `YOUTUBE_COOKIES` Actions secret for automatic use.
 
-**Fix:** Export your YouTube cookies and give them to the workflow.
+This is not needed in Google Colab.
 
-**How to export cookies:**
-1. Install [Get cookies.txt LOCALLY](https://chromewebstore.google.com/detail/get-cookiestxt-locally/cclelndahbckbenkjhflpdbgdldlbecc) in your browser
-2. Go to [youtube.com](https://youtube.com) while signed in
-3. Click the extension → export in **Netscape format**
+### Mount DMS as a local drive
 
-**How to use them:**
-- **One-time:** Paste the cookie content into the `youtube_cookies` field when running the workflow
-- **Permanent:** Save as a secret named `YOUTUBE_COOKIES` under **Settings → Secrets and variables → Actions** — the workflow picks it up automatically every time
-
-> This issue does **not** affect Google Colab — Colab IPs are not blocked by YouTube.
-
-### Filename Sanitization
-
-Filenames are automatically sanitized before upload — any character outside `[a-zA-Z0-9_.]` (including spaces) is replaced with an underscore.
-
----
-
-## Mount DMS as a Local Drive
-
-**Windows 🪟** — Run in Command Prompt:
+**Windows** (Command Prompt):
 ```
 net use Z: https://dms.uom.lk/remote.php/webdav/ /user:<userName> <userPassword>
 ```
 
-**Linux 🐧** — Enter in File Manager → *Connect to Server*:
+**Linux** (File Manager → Connect to Server):
 ```
 davs://dms.uom.lk/remote.php/webdav/
 ```
 
----
+See [`API_REFERENCE.md`](API_REFERENCE.md) for the underlying Nextcloud/DMS API calls. Filenames are automatically sanitized before upload (any character outside `[a-zA-Z0-9_.]`, including spaces, becomes an underscore).
 
-<div align="center">
+## Project Structure
 
-© **Patric Nilackshan** · [pnilackshan@gmail.com](mailto:pnilackshan@gmail.com)
+```
+UoM-DMS-Toolkit/
+├── UoM_DMS_Toolkit.ipynb        # Colab notebook (sign in, download, upload, share)
+├── .github/workflows/dms.yml    # GitHub Actions workflow
+├── API_REFERENCE.md             # Nextcloud/DMS API command reference
+├── CONTRIBUTING.md
+└── README.md
+```
 
-</div>
+## Disclaimer
+
+For personal, educational use with your own University of Moratuwa DMS account only. Respect copyright and your institution's acceptable-use policy; only download and share content you are permitted to. Never commit your DMS credentials — use GitHub Actions secrets or enter them at runtime.
+
+## License
+
+Distributed under the MIT License. See [`LICENSE`](LICENSE) for details.
+
+## Author
+
+**Patric Nilackshan** — [GitHub](https://github.com/patricnilackshan) · [LinkedIn](https://linkedin.com/in/patricnilackshan)

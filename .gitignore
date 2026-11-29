@@ -1,0 +1,22 @@
+# Jupyter
+.ipynb_checkpoints/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Downloaded media / working files
+*.mp4
+*.mkv
+*.zip
+*.torrent
+cookies.txt
+
+# Environment variables / secrets
+.env
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
